@@ -73,7 +73,7 @@ Scryfield uses **[uv](https://docs.astral.sh/uv/)** (which installs Python autom
 
 ### 3. Connect Scryfield to Claude Desktop
 
-1. Open **Claude Desktop**, go to **Settings → Desktop app → Developer → Edit Config** *(on older versions: **Settings → Developer → Edit Config**)*, or open `claude_desktop_config.json` directly:
+1. Open **Claude Desktop**, go to **Settings → Desktop app → Extensions → Manage** *(on older versions: **Settings → Developer → Edit Config**)*, or open `claude_desktop_config.json` directly:
    - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
    - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
    - **Linux:** `~/.config/Claude/claude_desktop_config.json`
