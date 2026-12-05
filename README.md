@@ -56,28 +56,54 @@ Scryfield requires **no API keys, no paid API subscriptions, and no passwords**.
    ```
    *(You don't need any passwords or developer tools—just that public link! If you don't track your collection on Moxfield and only want to work on public decks, your Moxfield username is enough.)*
 
-### 2. Install `uv` and Scryfield
+### 2. Install Scryfield
 
-Scryfield uses **[uv](https://docs.astral.sh/uv/)** (which installs Python automatically if you don't already have it).
+Choose the option that matches how you use AI:
 
-- **macOS / Linux:** open Terminal and run:
-  ```sh
-  curl -LsSf https://astral.sh/uv/install.sh | sh
-  uv tool install git+https://github.com/erik-saltwell/scryfield.git
-  ```
-- **Windows:** open PowerShell and run:
-  ```powershell
-  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-  uv tool install git+https://github.com/erik-saltwell/scryfield.git
-  ```
+#### Option A: Claude Desktop (Easiest — No Terminal Required)
 
-### 3. Connect Scryfield to Claude Desktop
+1. Download the latest **`scryfield-*.mcpb`** file from the [GitHub Releases](https://github.com/erik-saltwell/scryfield/releases) page.
+2. Open **Claude Desktop** and go to **Settings → Desktop app → Extensions (Manage)**.
+3. **Drag and drop** the downloaded `.mcpb` file onto **"Drag `.MCPB` or `.DXT` files here to install"** (or double-click the `.mcpb` file).
 
-1. Open **Claude Desktop**, go to **Settings → Desktop app → Extensions (Manage) → Local MCP servers → Edit config** *(on older versions: **Settings → Developer → Edit Config**)*, or open `claude_desktop_config.json` directly:
-   - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-   - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-   - **Linux:** `~/.config/Claude/claude_desktop_config.json`
-2. Add Scryfield under `mcpServers` and save:
+Claude Desktop installs Scryfield and its Python runtime automatically—no terminal, no JSON editing, and no manual Python setup.
+
+#### Option B: CLI & Developer Tools (Claude Code, Codex, Antigravity, Cursor, VS Code)
+
+1. Install **[uv](https://docs.astral.sh/uv/)** (which installs Python 3.12+ automatically) and Scryfield:
+   - **macOS / Linux (Terminal):**
+     ```sh
+     curl -LsSf https://astral.sh/uv/install.sh | sh
+     uv tool install git+https://github.com/erik-saltwell/scryfield.git
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+     uv tool install git+https://github.com/erik-saltwell/scryfield.git
+     ```
+2. Register Scryfield with your client:
+
+   **Claude Code:**
+   ```sh
+   claude mcp add scryfield -- scryfield
+   ```
+
+   **Codex:**
+   ```sh
+   codex mcp add scryfield -- scryfield
+   ```
+
+   **Antigravity CLI (`agy`):**
+   ```sh
+   agy mcp add scryfield scryfield
+   ```
+   *(Run `/mcp` inside `agy` to verify connection status; workspace-only config can also be placed in `.agents/mcp_config.json`.)*
+
+   <details>
+   <summary>Cursor, VS Code, or manual Claude Desktop JSON config</summary>
+
+   Add to your client's MCP config (`claude_desktop_config.json` via **Settings → Desktop app → Extensions (Manage) → Local MCP servers → Edit config**, or `.vscode/mcp.json` / `~/.cursor/mcp.json`). If the file already has entries, add `"mcpServers"` alongside them rather than replacing the file:
+
    ```json
    {
      "mcpServers": {
@@ -88,42 +114,10 @@ Scryfield uses **[uv](https://docs.astral.sh/uv/)** (which installs Python autom
      }
    }
    ```
-   *(If Claude Desktop says it cannot find `scryfield`, replace `"scryfield"` with its full path—run `which scryfield` on macOS/Linux or `where.exe scryfield` on Windows to see it.)*
-3. Completely quit and reopen Claude Desktop.
-
-<details>
-<summary>Other local MCP clients (Claude Code, Codex, Antigravity, Cursor, VS Code)</summary>
-
-**Claude Code:**
-```sh
-claude mcp add scryfield -- scryfield
-```
-
-**Codex:**
-```sh
-codex mcp add scryfield -- scryfield
-```
-
-**Antigravity CLI (`agy`):**
-```sh
-agy mcp add scryfield scryfield
-```
-*(Run `/mcp` inside `agy` to verify connection status; workspace-only config can also be placed in `.agents/mcp_config.json`.)*
-
-**Cursor / VS Code / generic `mcp.json`:**
-```json
-{
-  "mcpServers": {
-    "scryfield": {
-      "command": "scryfield",
-      "args": []
-    }
-  }
-}
-```
+   *(If a GUI app cannot find `scryfield`, replace `"scryfield"` with the full path from `which scryfield` on macOS/Linux or `where.exe scryfield` on Windows.)*
+   </details>
 
 *Tip: All local clients share the same `config.json` and cache, so once you set up your Moxfield collection URL in one client, the others pick it up automatically.*
-</details>
 
 ## Getting Started
 

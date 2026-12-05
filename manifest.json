@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "scryfield",
+  "display_name": "Scryfield — MTG Deck-Building Co-Designer",
+  "version": "0.1.0",
+  "description": "Read-only Magic: The Gathering data for AI deck-building: Moxfield public collection & decks, Scryfall cards & oracle tags, Card Kingdom retail prices, and EDHREC recommendations.",
+  "long_description": "Scryfield gives Claude live, read-only access to your public Moxfield collection and decks, Scryfall card rules/legalities and daily oracle/functional tags, live in-stock Card Kingdom retail prices, and EDHREC commander recommendations. Requires no API keys or Moxfield passwords—just paste your public Moxfield collection URL once in chat.",
+  "author": {
+    "name": "Erik Saltwell",
+    "url": "https://eriksaltwell.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erik-saltwell/scryfield.git"
+  },
+  "homepage": "https://github.com/erik-saltwell/scryfield",
+  "documentation": "https://github.com/erik-saltwell/scryfield#readme",
+  "support": "https://github.com/erik-saltwell/scryfield/issues",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "magic-the-gathering",
+    "mtg",
+    "commander",
+    "edh",
+    "moxfield",
+    "scryfall",
+    "edhrec",
+    "card-kingdom"
+  ],
+  "privacy_policies": [
+    "https://github.com/erik-saltwell/scryfield#privacy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.12"
+    }
+  },
+  "server": {
+    "type": "uv",
+    "entry_point": "src/scryfield/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--no-editable",
+        "scryfield"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "get_config",
+      "description": "Inspect current Moxfield profile configuration and collection cache state."
+    },
+    {
+      "name": "configure_profile",
+      "description": "Save your public Moxfield collection URL (auto-discovering your username) and preferences."
+    },
+    {
+      "name": "list_decks",
+      "description": "List public Moxfield decks with format and name filters."
+    },
+    {
+      "name": "get_deck",
+      "description": "Retrieve a public Moxfield deck and its boards with set/collector printings."
+    },
+    {
+      "name": "search_collection",
+      "description": "Browse or filter your owned Moxfield collection by name or Scryfall query."
+    },
+    {
+      "name": "check_ownership",
+      "description": "Batch-check ownership for up to 120 cards against your cached Moxfield collection."
+    },
+    {
+      "name": "refresh_collection",
+      "description": "Invalidate the local collection cache and fetch a fresh snapshot from Moxfield."
+    },
+    {
+      "name": "search_cards",
+      "description": "Search the global Scryfall catalog using native Scryfall query syntax."
+    },
+    {
+      "name": "get_cards",
+      "description": "Batch-resolve up to 120 cards for rules text, multiface details, and format legalities."
+    },
+    {
+      "name": "get_card_tags",
+      "description": "Retrieve Scryfall functional/oracle tags for up to 120 cards."
+    },
+    {
+      "name": "search_tags",
+      "description": "Search Scryfall oracle/functional tags by full or partial name."
+    },
+    {
+      "name": "search_cards_by_tag",
+      "description": "Find global Scryfall cards matching one or more oracle tags with optional color/format filters."
+    },
+    {
+      "name": "get_card_prices",
+      "description": "Retrieve live Card Kingdom retail purchase prices (preferring in-stock printings) for up to 120 cards."
+    },
+    {
+      "name": "get_commander_recommendations",
+      "description": "Retrieve EDHREC commander recommendations, themes, categories, and budget/expensive tiers."
+    }
+  ]
+}

@@ -765,3 +765,11 @@ def test_stdio_wire_handshake_and_tools_list() -> None:
         assert t["inputSchema"].get("additionalProperties") is False
         assert "outputSchema" in t
         assert "annotations" in t
+
+    # Keep manifest.json in sync with live server tool surface and version
+    from scryfield import __version__
+
+    manifest_path = Path(__file__).resolve().parent.parent / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["version"] == __version__
+    assert sorted(t["name"] for t in manifest["tools"]) == sorted(t["name"] for t in tools)
