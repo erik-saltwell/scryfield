@@ -179,3 +179,42 @@ Claude Desktop installs Scryfield and its Python runtime automatically—no term
 ## Author
 
 Created by [Erik Saltwell](https://eriksaltwell.com).
+
+## Uninstalling
+
+### Claude Desktop
+
+1. Open **Claude Desktop** and go to **Settings → Desktop app → Extensions (Manage)**.
+2. Select **Scryfield** and click **Uninstall**.
+3. *(If you added Scryfield manually via `claude_desktop_config.json`, click **Edit config** under **Local MCP servers** and remove the `"scryfield"` entry.)*
+
+### CLI & Developer Tools
+
+Remove Scryfield from whichever clients you registered it with, then uninstall the tool:
+
+```sh
+# Remove MCP registrations (run whichever apply to you)
+claude mcp remove scryfield
+codex mcp remove scryfield
+agy mcp remove scryfield
+
+# Uninstall the global tool
+uv tool uninstall scryfield
+```
+
+### Remove Saved Config & Local Caches (Optional)
+
+If you also want to delete your saved Moxfield settings and local card/price caches:
+
+- **Linux:**
+  ```sh
+  rm -rf ~/.config/scryfield ~/.cache/scryfield
+  ```
+- **macOS:**
+  ```sh
+  rm -rf ~/Library/Application\ Support/scryfield ~/Library/Caches/scryfield
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Remove-Item -Recurse -Force "$env:APPDATA\scryfield", "$env:LOCALAPPDATA\scryfield" -ErrorAction SilentlyContinue
+  ```
