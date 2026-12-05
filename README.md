@@ -1,0 +1,158 @@
+# Scryfield
+
+Give your AI assistant live access to your Magic: The Gathering collection, decks, card rules, functional tags, Card Kingdom prices, and EDHREC recommendations—so you can brew and tune decks together using facts instead of guesswork.
+
+## Problem Solved
+
+You sit down to tune a Commander deck with Claude. You ask for upgrades, and the AI invents text on a card that doesn't exist, recommends a $45 staple you don't own, and has no idea what's already sitting in your binders or your other decks.
+
+Scryfield gives your AI assistant the real facts while keeping you and the AI in charge of the deck-building decisions:
+
+- **Know what you already own:** checks your public Moxfield collection so suggestions prioritize cards you already have on hand (including copies currently in other decks).
+- **Work on your real decks:** pulls your public Moxfield decklists cleanly—commanders, mainboard, sideboard, and maybeboard—and preserves exact set/collector printings so you can paste agreed changes straight back into Moxfield's Bulk Edit.
+- **Find cards by what they actually *do*:** searches Scryfall's community oracle/functional tags (like `landfall`, `free-sacrifice-outlet`, or `ramp`) and pulls real Oracle text and Commander legality.
+- **Check real retail prices & EDHREC synergy:** looks up live in-stock Card Kingdom retail prices (never buylist prices) and EDHREC community recommendations with theme and budget views.
+
+## Demonstration
+
+Here is what a deck-tuning conversation looks like with Scryfield connected:
+
+> **You:** Let's find some Golgari landfall upgrades for my Twitching Doll deck under $5—tell me which ones I already own and what the rest cost on Card Kingdom.
+>
+> **Claude:** *(checks your Moxfield decks, searches Scryfall oracle tags for `landfall`, checks your Moxfield collection, and pulls live Card Kingdom retail prices)*
+>
+> Found 152 Commander-legal Golgari cards tagged `landfall`. Here are the strongest fits for your list under $5:
+>
+> **Already in your collection**
+> - **Tireless Provisioner** — Owned (1 copy). Creates Treasures or Food on every landfall trigger.
+> - **Scute Swarm** — Owned (1 copy). Snowballs token count fast once you hit six lands.
+>
+> **Unowned (in stock at Card Kingdom)**
+> - **Lotus Cobra** — **$3.99** (in stock, nonfoil)
+> - **Springheart Nantuko** — **$2.49** (in stock, nonfoil)
+> - **Rampaging Baloths** — **$0.79** (in stock, nonfoil)
+>
+> Want to cut 3 cards and add these? If we agree on swaps, I'll format a ready-to-paste Moxfield Bulk Edit block so you can update your deck in one click.
+
+## Before You Start
+
+Scryfield requires **no API keys, no paid API subscriptions, and no passwords**. You only need:
+
+1. **A free [Moxfield](https://www.moxfield.com) account** with your collection (and any decks you want to work on) set to **Public**.
+2. **A desktop AI app that supports local MCP servers**—**[Claude Desktop](https://claude.ai/download)** (free or paid, Mac & Windows) is the easiest option for non-technical players. Claude Code, Cursor, VS Code, and Antigravity also work.
+
+> **What about ChatGPT or Claude on the web/mobile?**
+> Scryfield runs locally on your computer right now, so it needs a desktop MCP app like Claude Desktop. Web-only ChatGPT (`chatgpt.com`) and Claude (`claude.ai`) currently only connect to hosted remote servers over HTTPS and cannot launch local tools on your computer.
+
+## Installation
+
+### 1. Copy your public Moxfield collection URL
+
+1. Sign in to [Moxfield](https://www.moxfield.com) and open your **Collection**.
+2. Make sure your collection's visibility is set to **Public** (or click **Share** to open your public collection link).
+3. Copy the URL from your browser's address bar. It should include an ID at the end, like:
+   ```text
+   https://moxfield.com/collection/8I4oZR0GtkK_XnJo4siPuA
+   ```
+   *(You don't need any passwords or developer tools—just that public link! If you don't track your collection on Moxfield and only want to work on public decks, your Moxfield username is enough.)*
+
+### 2. Install `uv` and Scryfield
+
+Scryfield uses **[uv](https://docs.astral.sh/uv/)** (which installs Python automatically if you don't already have it).
+
+- **macOS / Linux:** open Terminal and run:
+  ```sh
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  uv tool install git+https://github.com/erik-saltwell/scryfield.git
+  ```
+- **Windows:** open PowerShell and run:
+  ```powershell
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  uv tool install git+https://github.com/erik-saltwell/scryfield.git
+  ```
+
+### 3. Connect Scryfield to Claude Desktop
+
+1. Open **Claude Desktop**, go to **Settings → Developer → Edit Config** (this opens `claude_desktop_config.json`):
+   - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+   - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+2. Add Scryfield under `mcpServers` and save:
+   ```json
+   {
+     "mcpServers": {
+       "scryfield": {
+         "command": "scryfield",
+         "args": []
+       }
+     }
+   }
+   ```
+   *(If Claude Desktop says it cannot find `scryfield`, replace `"scryfield"` with its full path—run `which scryfield` on macOS/Linux or `where.exe scryfield` on Windows to see it.)*
+3. Completely quit and reopen Claude Desktop.
+
+<details>
+<summary>Other desktop MCP clients (Claude Code, Cursor, VS Code)</summary>
+
+**Claude Code:**
+```sh
+claude mcp add scryfield -- scryfield
+```
+
+**Cursor / VS Code / generic `mcp.json`:**
+```json
+{
+  "mcpServers": {
+    "scryfield": {
+      "command": "scryfield",
+      "args": []
+    }
+  }
+}
+```
+</details>
+
+## Getting Started
+
+1. Open a new chat in Claude Desktop and say something like:
+   > *"Set up Scryfield with my Moxfield collection: `https://moxfield.com/collection/YOUR_ID_HERE`"*
+2. Scryfield checks that the collection is public, automatically discovers your Moxfield username, and saves your setup locally so you never have to enter it again.
+   - *(Prefer the terminal? Run `scryfield init` once to do the exact same setup.)*
+3. Start brewing! Here are a few prompts to try right away:
+   - *"Show me my Commander decks and let's work on my Twitching Doll list."*
+   - *"Find sacrifice outlets I already own that fit in a Golgari deck."*
+   - *"What cards does EDHREC recommend for Muldrotha on a budget, and which ones do I still need to buy?"*
+   - *"I just added new cards to Moxfield—refresh my collection."*
+   - *"Give me a Moxfield Bulk Edit list with our agreed changes so I can paste it into Moxfield."*
+
+### Updating Your Setup or Refreshing Your Collection
+
+- **Just added cards to Moxfield?** Tell your AI *"refresh my collection"* (Scryfield caches your collection locally for 24 hours so ownership checks are instant, and refreshes on demand whenever you ask).
+- **Switching collections or checking settings?** Ask *"What Moxfield account is Scryfield using?"* or *"Switch Scryfield to `<new collection URL>`."*
+- **Where is my config saved?** Scryfield stores only your public Moxfield username, public collection ID, and preferences (no passwords) in your OS config folder:
+  - **Linux:** `~/.config/scryfield/config.json`
+  - **macOS:** `~/Library/Application Support/scryfield/config.json`
+  - **Windows:** `%APPDATA%\scryfield\config.json`
+
+## Privacy
+
+- **No logins or secrets:** Scryfield never asks for your Moxfield password, cookies, or any API keys.
+- **Local storage:** Your public Moxfield username, public collection ID, preferences, and local caches (your collection snapshot, Scryfall's oracle tag catalog, and Card Kingdom's retail pricelist) are stored on your own computer.
+- **External requests:** Scryfield makes read-only requests directly from your computer to Moxfield, Scryfall, Card Kingdom, and EDHREC to answer your questions, and returns those facts to your chosen AI app.
+
+## Built With & Data Attribution
+
+- **Python** and the **[Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk)** (`mcp` v2).
+- **[Moxfield](https://www.moxfield.com)** for your public decks and collection.
+- **[Scryfall](https://scryfall.com)** for card rules, legalities, search, and daily Oracle Tags bulk data.
+- **[Card Kingdom](https://www.cardkingdom.com)** for live retail pricing and stock availability.
+- **[EDHREC](https://edhrec.com)** for Commander recommendations, synergy, and themes.
+
+*Scryfield is unofficial Fan Content permitted under the Wizards of the Coast Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.*
+
+## License
+
+[PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal, hobbyist, and non-commercial use.
+
+## Author
+
+Created by [Erik Saltwell](https://eriksaltwell.com).

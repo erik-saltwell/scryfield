@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scryfield"
+version = "0.1.0"
+description = "Read-only Python stdio MCP server supplying Magic: The Gathering data (Moxfield, Scryfall, Oracle Tags, Card Kingdom, EDHREC) to a deck-building co-designer."
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28,<1",
+  "mcp>=2.0,<3",
+  "platformdirs>=4.3,<5",
+  "pydantic>=2.11,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<10",
+  "pytest-asyncio>=1.0,<2",
+  "respx>=0.22,<1",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+scryfield = "scryfield.cli:main"
+scryfield-mcp = "scryfield.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scryfield"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
