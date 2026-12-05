@@ -73,9 +73,10 @@ Scryfield uses **[uv](https://docs.astral.sh/uv/)** (which installs Python autom
 
 ### 3. Connect Scryfield to Claude Desktop
 
-1. Open **Claude Desktop**, go to **Settings → Developer → Edit Config** (this opens `claude_desktop_config.json`):
+1. Open **Claude Desktop**, go to **Settings → Desktop app → Developer → Edit Config** *(on older versions: **Settings → Developer → Edit Config**)*, or open `claude_desktop_config.json` directly:
    - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
    - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+   - **Linux:** `~/.config/Claude/claude_desktop_config.json`
 2. Add Scryfield under `mcpServers` and save:
    ```json
    {
@@ -103,17 +104,11 @@ claude mcp add scryfield -- scryfield
 codex mcp add scryfield -- scryfield
 ```
 
-**Antigravity** (`~/.gemini/config/mcp_config.json` for global use, or `.agents/plugins/<plugin>/mcp_config.json` for a single repo):
-```json
-{
-  "mcpServers": {
-    "scryfield": {
-      "command": "scryfield",
-      "args": []
-    }
-  }
-}
+**Antigravity CLI (`agy`):**
+```sh
+agy mcp add scryfield scryfield
 ```
+*(Run `/mcp` inside `agy` to verify connection status; workspace-only config can also be placed in `.agents/mcp_config.json`.)*
 
 **Cursor / VS Code / generic `mcp.json`:**
 ```json
