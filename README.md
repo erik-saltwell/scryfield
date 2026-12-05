@@ -17,7 +17,7 @@ Scryfield gives your AI assistant the real facts while keeping you and the AI in
 
 Here is what a deck-tuning conversation looks like with Scryfield connected:
 
-> **You:** Let's find some Golgari landfall upgrades for my Twitching Doll deck under $5—tell me which ones I already own and what the rest cost on Card Kingdom.
+> **You:** Let's find some Golgari landfall upgrades for my Gitrog Monster deck under $5—tell me which ones I already own and what the rest cost on Card Kingdom.
 >
 > **Claude:** *(checks your Moxfield decks, searches Scryfall oracle tags for `landfall`, checks your Moxfield collection, and pulls live Card Kingdom retail prices)*
 >
@@ -39,7 +39,7 @@ Here is what a deck-tuning conversation looks like with Scryfield connected:
 Scryfield requires **no API keys, no paid API subscriptions, and no passwords**. You only need:
 
 1. **A free [Moxfield](https://www.moxfield.com) account** with your collection (and any decks you want to work on) set to **Public**.
-2. **A desktop AI app that supports local MCP servers**—**[Claude Desktop](https://claude.ai/download)** (free or paid, Mac & Windows) is the easiest option for non-technical players. Claude Code, Cursor, VS Code, and Antigravity also work.
+2. **A desktop or local AI app that supports MCP servers**—**[Claude Desktop](https://claude.ai/download)** (free or paid, Mac & Windows) is the easiest option for non-technical players. Local versions of **Claude Code**, **Codex**, **Antigravity**, Cursor, and VS Code also work out of the box.
 
 > **What about ChatGPT or Claude on the web/mobile?**
 > Scryfield runs locally on your computer right now, so it needs a desktop MCP app like Claude Desktop. Web-only ChatGPT (`chatgpt.com`) and Claude (`claude.ai`) currently only connect to hosted remote servers over HTTPS and cannot launch local tools on your computer.
@@ -52,7 +52,7 @@ Scryfield requires **no API keys, no paid API subscriptions, and no passwords**.
 2. Make sure your collection's visibility is set to **Public** (or click **Share** to open your public collection link).
 3. Copy the URL from your browser's address bar. It should include an ID at the end, like:
    ```text
-   https://moxfield.com/collection/8I4oZR0GtkK_XnJo4siPuA
+   https://moxfield.com/collection/AbCdEf123456_XyZ7890wQ
    ```
    *(You don't need any passwords or developer tools—just that public link! If you don't track your collection on Moxfield and only want to work on public decks, your Moxfield username is enough.)*
 
@@ -91,11 +91,28 @@ Scryfield uses **[uv](https://docs.astral.sh/uv/)** (which installs Python autom
 3. Completely quit and reopen Claude Desktop.
 
 <details>
-<summary>Other desktop MCP clients (Claude Code, Cursor, VS Code)</summary>
+<summary>Other local MCP clients (Claude Code, Codex, Antigravity, Cursor, VS Code)</summary>
 
 **Claude Code:**
 ```sh
 claude mcp add scryfield -- scryfield
+```
+
+**Codex:**
+```sh
+codex mcp add scryfield -- scryfield
+```
+
+**Antigravity** (`~/.gemini/config/mcp_config.json` for global use, or `.agents/plugins/<plugin>/mcp_config.json` for a single repo):
+```json
+{
+  "mcpServers": {
+    "scryfield": {
+      "command": "scryfield",
+      "args": []
+    }
+  }
+}
 ```
 
 **Cursor / VS Code / generic `mcp.json`:**
@@ -109,6 +126,8 @@ claude mcp add scryfield -- scryfield
   }
 }
 ```
+
+*Tip: All local clients share the same `config.json` and cache, so once you set up your Moxfield collection URL in one client, the others pick it up automatically.*
 </details>
 
 ## Getting Started
@@ -118,7 +137,7 @@ claude mcp add scryfield -- scryfield
 2. Scryfield checks that the collection is public, automatically discovers your Moxfield username, and saves your setup locally so you never have to enter it again.
    - *(Prefer the terminal? Run `scryfield init` once to do the exact same setup.)*
 3. Start brewing! Here are a few prompts to try right away:
-   - *"Show me my Commander decks and let's work on my Twitching Doll list."*
+   - *"Show me my Commander decks and let's work on my Gitrog Monster list."*
    - *"Find sacrifice outlets I already own that fit in a Golgari deck."*
    - *"What cards does EDHREC recommend for Muldrotha on a budget, and which ones do I still need to buy?"*
    - *"I just added new cards to Moxfield—refresh my collection."*
