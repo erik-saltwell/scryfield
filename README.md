@@ -60,7 +60,7 @@ Scryfield requires **no API keys, no paid API subscriptions, and no passwords**.
 
 Choose the option that matches how you use AI:
 
-#### Option A: Claude Desktop (Easiest — No Terminal Required)
+#### Option A: Claude Desktop — macOS & Windows (Easiest — No Terminal Required)
 
 1. Download the latest **`scryfield-*.mcpb`** file from the [GitHub Releases](https://github.com/erik-saltwell/scryfield/releases) page.
 2. Open **Claude Desktop**, click your profile in the bottom-left corner, and choose **Settings**:
@@ -79,7 +79,9 @@ Choose the option that matches how you use AI:
 
    ![Drag the scryfield .mcpb file into the Extensions area to install](images/04-claude-drag-mcpb.png)
 
-Claude Desktop installs Scryfield and its Python runtime automatically—no terminal, no JSON editing, and no manual Python setup.
+Claude Desktop installs Scryfield and its Python runtime automatically—no terminal, no JSON editing, and no manual Python setup. *(Because the bundle is unsigned, Claude Desktop will ask you to confirm installation.)*
+
+> **Using Claude Desktop on Linux?** Unofficial Linux builds do not include the native `.mcpb` installer helper. Use **Option B** below and add Scryfield via **Local MCP servers → Edit config** (`claude_desktop_config.json`).
 
 #### Option B: CLI & Developer Tools (Claude Code, Codex, Antigravity, Cursor, VS Code)
 
