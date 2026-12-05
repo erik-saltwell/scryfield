@@ -63,25 +63,40 @@ Choose the option that matches how you use AI:
 #### Option A: Claude Desktop (Easiest — No Terminal Required)
 
 1. Download the latest **`scryfield-*.mcpb`** file from the [GitHub Releases](https://github.com/erik-saltwell/scryfield/releases) page.
-2. Open **Claude Desktop** and go to **Settings → Desktop app → Extensions (Manage)**.
-3. **Drag and drop** the downloaded `.mcpb` file onto **"Drag `.MCPB` or `.DXT` files here to install"** (or double-click the `.mcpb` file).
+2. Open **Claude Desktop**, click your profile in the bottom-left corner, and choose **Settings**:
+
+   ![Open Claude Desktop Settings from the bottom-left profile menu](images/01-claude-settings.png)
+
+3. In the Settings window, click **Desktop app** in the left sidebar:
+
+   ![Select Desktop app in the Settings sidebar](images/02-claude-desktop-app.png)
+
+4. Scroll down to **Extensions** and click **Manage**:
+
+   ![Scroll to Extensions and click Manage](images/03-claude-manage-extensions.png)
+
+5. **Drag and drop** the downloaded `scryfield-*.mcpb` file onto **"Drag .MCPB or .DXT files here to install"** (or double-click the `.mcpb` file):
+
+   ![Drag the scryfield .mcpb file into the Extensions area to install](images/04-claude-drag-mcpb.png)
 
 Claude Desktop installs Scryfield and its Python runtime automatically—no terminal, no JSON editing, and no manual Python setup.
 
 #### Option B: CLI & Developer Tools (Claude Code, Codex, Antigravity, Cursor, VS Code)
 
-1. Install **[uv](https://docs.astral.sh/uv/)** (which installs Python 3.12+ automatically) and Scryfield:
+1. **Install [uv](https://docs.astral.sh/uv/)** *(skip this step if you already have `uv` installed — it installs Python 3.12+ automatically)*:
    - **macOS / Linux (Terminal):**
      ```sh
      curl -LsSf https://astral.sh/uv/install.sh | sh
-     uv tool install git+https://github.com/erik-saltwell/scryfield.git
      ```
    - **Windows (PowerShell):**
      ```powershell
      powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-     uv tool install git+https://github.com/erik-saltwell/scryfield.git
      ```
-2. Register Scryfield with your client:
+2. **Install Scryfield:**
+   ```sh
+   uv tool install git+https://github.com/erik-saltwell/scryfield.git
+   ```
+3. **Register Scryfield with your client:**
 
    **Claude Code:**
    ```sh
